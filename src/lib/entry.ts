@@ -3,6 +3,7 @@ export type Entry = {
   title: string
   body: string
   createdAt: number
+  pinned?: boolean
 }
 
 export function formatEntryDate(ts: number): string {

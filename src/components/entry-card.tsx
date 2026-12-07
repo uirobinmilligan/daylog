@@ -5,10 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 type EntryCardProps = {
   entry: Entry
   onEdit: () => void
+  onTogglePin: () => void
   onDelete: () => void
 }
 
-export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
+export function EntryCard({ entry, onEdit, onTogglePin, onDelete }: EntryCardProps) {
   return (
     <Card>
       <CardHeader>
@@ -20,6 +21,14 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
             <p className="text-muted-foreground text-xs">
               {formatEntryDate(entry.createdAt)}
             </p>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground h-7 px-2 text-xs"
+              onClick={onTogglePin}
+            >
+              {entry.pinned ? "Unpin" : "Pin"}
+            </Button>
             <Button
               variant="ghost"
               size="sm"

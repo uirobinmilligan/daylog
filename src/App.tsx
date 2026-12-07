@@ -38,6 +38,9 @@ export default function App() {
   const visible = needle
     ? entries.filter((e) => `${e.title} ${e.body}`.toLowerCase().includes(needle))
     : entries
+  const ordered = [...visible].sort(
+    (a, b) => Number(b.pinned ?? false) - Number(a.pinned ?? false),
+  )
 
   function saveEntry() {
     if (!title.trim() && !body.trim()) return
@@ -62,6 +65,10 @@ export default function App() {
     setEditingId(entry.id)
     setTitle(entry.title)
     setBody(entry.body)
+  }
+
+  function togglePin(id: string) {
+    setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, pinned: !e.pinned } : e)))
   }
 
   return (
@@ -177,10 +184,11 @@ export default function App() {
             Nothing matches "{query.trim()}".
           </p>
         )}
-        {visible.map((entry) => (
+        {ordered.map((entry) => (
           <EntryCard
             key={entry.id}
             entry={entry}
+            onTogglePin={() => togglePin(entry.id)}
             onEdit={() => startEdit(entry)}
             onDelete={() => setEntries((prev) => prev.filter((e) => e.id !== entry.id))}
           />
