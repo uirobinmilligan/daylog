@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from "react"
 import { useLocalStorage } from "@/hooks/use-local-storage"
 import { type Entry } from "@/lib/entry"
 import { EntryCard } from "@/components/entry-card"
+import { EntryForm } from "@/components/entry-form"
 import { ActivityStrip } from "@/components/activity-strip"
 import { downloadText, toJson, toMarkdown } from "@/lib/export"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 
 export default function App() {
   const [entries, setEntries] = useLocalStorage<Entry[]>("daylog.entries", [])
@@ -119,59 +118,19 @@ export default function App() {
         />
       )}
 
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle className="text-base">
-            {editingId ? "Edit entry" : "New entry"}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form
-            className="space-y-3"
-            onSubmit={(e) => {
-              e.preventDefault()
-              saveEntry()
-            }}
-          >
-            <Input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Title (optional)"
-            />
-            <Textarea
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
-              onKeyDown={(e) => {
-                if ((e.metaKey || e.ctrlKey) && e.key === "Enter") saveEntry()
-              }}
-              placeholder="What happened today?"
-              rows={3}
-            />
-            <div className="flex gap-2">
-              <Button
-                type="submit"
-                disabled={!title.trim() && !body.trim()}
-                className="w-full sm:w-auto"
-              >
-                {editingId ? "Save changes" : "Save entry"}
-              </Button>
-              {editingId && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={() => {
-                    setEditingId(null)
-                    setTitle("")
-                    setBody("")
-                  }}
-                >
-                  Cancel
-                </Button>
-              )}
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <EntryForm
+        title={title}
+        body={body}
+        editing={editingId !== null}
+        onChangeTitle={setTitle}
+        onChangeBody={setBody}
+        onSave={saveEntry}
+        onCancel={() => {
+          setEditingId(null)
+          setTitle("")
+          setBody("")
+        }}
+      />
 
       <div className="space-y-3">
         {entries.length === 0 && (
