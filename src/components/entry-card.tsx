@@ -47,6 +47,18 @@ export function EntryCard({ entry, onEdit, onTogglePin, onDelete }: EntryCardPro
             </Button>
           </div>
         </div>
+        {entry.tags?.length ? (
+          <div className="flex flex-wrap gap-1">
+            {entry.tags.map((t) => (
+              <span
+                key={t}
+                className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 text-xs"
+              >
+                #{t}
+              </span>
+            ))}
+          </div>
+        ) : null}
       </CardHeader>
       {entry.body && <CardContent className="text-sm">{entry.body}</CardContent>}
     </Card>

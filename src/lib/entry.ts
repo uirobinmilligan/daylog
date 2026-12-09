@@ -4,6 +4,7 @@ export type Entry = {
   body: string
   createdAt: number
   pinned?: boolean
+  tags?: string[]
 }
 
 export function formatEntryDate(ts: number): string {

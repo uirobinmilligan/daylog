@@ -6,9 +6,11 @@ import { Textarea } from "@/components/ui/textarea"
 type EntryFormProps = {
   title: string
   body: string
+  tags: string
   editing: boolean
   onChangeTitle: (value: string) => void
   onChangeBody: (value: string) => void
+  onChangeTags: (value: string) => void
   onSave: () => void
   onCancel: () => void
 }
@@ -16,9 +18,11 @@ type EntryFormProps = {
 export function EntryForm({
   title,
   body,
+  tags,
   editing,
   onChangeTitle,
   onChangeBody,
+  onChangeTags,
   onSave,
   onCancel,
 }: EntryFormProps) {
@@ -39,6 +43,11 @@ export function EntryForm({
             value={title}
             onChange={(e) => onChangeTitle(e.target.value)}
             placeholder="Title (optional)"
+          />
+          <Input
+            value={tags}
+            onChange={(e) => onChangeTags(e.target.value)}
+            placeholder="Tags (comma separated, optional)"
           />
           <Textarea
             value={body}

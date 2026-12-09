@@ -12,6 +12,7 @@ export default function App() {
   const [entries, setEntries] = useLocalStorage<Entry[]>("daylog.entries", [])
   const [title, setTitle] = useState("")
   const [body, setBody] = useState("")
+  const [tags, setTags] = useState("")
   const [dark, setDark] = useLocalStorage<boolean>("daylog.theme", false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [query, setQuery] = useState("")
@@ -43,27 +44,41 @@ export default function App() {
 
   function saveEntry() {
     if (!title.trim() && !body.trim()) return
+    const parsedTags = tags
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)
     if (editingId) {
       setEntries((prev) =>
         prev.map((e) =>
-          e.id === editingId ? { ...e, title: title.trim(), body: body.trim() } : e,
+          e.id === editingId
+            ? { ...e, title: title.trim(), body: body.trim(), tags: parsedTags }
+            : e,
         ),
       )
     } else {
       setEntries((prev) => [
-        { id: crypto.randomUUID(), title: title.trim(), body: body.trim(), createdAt: Date.now() },
+        {
+          id: crypto.randomUUID(),
+          title: title.trim(),
+          body: body.trim(),
+          tags: parsedTags,
+          createdAt: Date.now(),
+        },
         ...prev,
       ])
     }
     setEditingId(null)
     setTitle("")
     setBody("")
+    setTags("")
   }
 
   function startEdit(entry: Entry) {
     setEditingId(entry.id)
     setTitle(entry.title)
     setBody(entry.body)
+    setTags((entry.tags ?? []).join(", "))
   }
 
   function togglePin(id: string) {
@@ -121,14 +136,17 @@ export default function App() {
       <EntryForm
         title={title}
         body={body}
+        tags={tags}
         editing={editingId !== null}
         onChangeTitle={setTitle}
         onChangeBody={setBody}
+        onChangeTags={setTags}
         onSave={saveEntry}
         onCancel={() => {
           setEditingId(null)
           setTitle("")
           setBody("")
+          setTags("")
         }}
       />
 
