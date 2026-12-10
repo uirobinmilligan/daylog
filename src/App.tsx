@@ -16,6 +16,7 @@ export default function App() {
   const [dark, setDark] = useLocalStorage<boolean>("daylog.theme", false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [query, setQuery] = useState("")
+  const [tagFilter, setTagFilter] = useState<string | null>(null)
   const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -35,9 +36,11 @@ export default function App() {
   }, [editingId])
 
   const needle = query.trim().toLowerCase()
-  const visible = needle
-    ? entries.filter((e) => `${e.title} ${e.body}`.toLowerCase().includes(needle))
-    : entries
+  const visible = entries.filter((e) => {
+    if (tagFilter && !(e.tags ?? []).includes(tagFilter)) return false
+    if (!needle) return true
+    return `${e.title} ${e.body}`.toLowerCase().includes(needle)
+  })
   const ordered = [...visible].sort(
     (a, b) => Number(b.pinned ?? false) - Number(a.pinned ?? false),
   )
@@ -133,6 +136,16 @@ export default function App() {
         />
       )}
 
+      {tagFilter && (
+        <button
+          type="button"
+          onClick={() => setTagFilter(null)}
+          className="text-muted-foreground mb-4 text-xs"
+        >
+          #{tagFilter} ×
+        </button>
+      )}
+
       <EntryForm
         title={title}
         body={body}
@@ -166,6 +179,7 @@ export default function App() {
             key={entry.id}
             entry={entry}
             onTogglePin={() => togglePin(entry.id)}
+            onTagClick={(t) => setTagFilter(t === tagFilter ? null : t)}
             onEdit={() => startEdit(entry)}
             onDelete={() => setEntries((prev) => prev.filter((e) => e.id !== entry.id))}
           />

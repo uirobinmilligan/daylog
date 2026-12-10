@@ -6,10 +6,11 @@ type EntryCardProps = {
   entry: Entry
   onEdit: () => void
   onTogglePin: () => void
+  onTagClick: (tag: string) => void
   onDelete: () => void
 }
 
-export function EntryCard({ entry, onEdit, onTogglePin, onDelete }: EntryCardProps) {
+export function EntryCard({ entry, onEdit, onTogglePin, onTagClick, onDelete }: EntryCardProps) {
   return (
     <Card>
       <CardHeader>
@@ -50,12 +51,14 @@ export function EntryCard({ entry, onEdit, onTogglePin, onDelete }: EntryCardPro
         {entry.tags?.length ? (
           <div className="flex flex-wrap gap-1">
             {entry.tags.map((t) => (
-              <span
+              <button
                 key={t}
+                type="button"
+                onClick={() => onTagClick(t)}
                 className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 text-xs"
               >
                 #{t}
-              </span>
+              </button>
             ))}
           </div>
         ) : null}
