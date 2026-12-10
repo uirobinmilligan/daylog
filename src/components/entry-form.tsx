@@ -58,6 +58,9 @@ export function EntryForm({
             placeholder="What happened today?"
             rows={3}
           />
+          <p className="text-muted-foreground text-xs">
+            {body.trim() ? body.trim().split(/\s+/).length : 0} words
+          </p>
           <div className="flex gap-2">
             <Button
               type="submit"
