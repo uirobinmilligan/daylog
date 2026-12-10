@@ -181,7 +181,10 @@ export default function App() {
             onTogglePin={() => togglePin(entry.id)}
             onTagClick={(t) => setTagFilter(t === tagFilter ? null : t)}
             onEdit={() => startEdit(entry)}
-            onDelete={() => setEntries((prev) => prev.filter((e) => e.id !== entry.id))}
+            onDelete={() => {
+              if (confirm("Delete this entry?"))
+                setEntries((prev) => prev.filter((e) => e.id !== entry.id))
+            }}
           />
         ))}
       </div>
