@@ -1,4 +1,4 @@
-import { formatEntryDate, type Entry } from "@/lib/entry"
+import { formatEntryDate, formatRelativeDate, type Entry } from "@/lib/entry"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { toEntryMarkdown } from "@/lib/export"
@@ -21,7 +21,7 @@ export function EntryCard({ entry, onEdit, onTogglePin, onTagClick, onDelete }: 
           </CardTitle>
           <div className="flex items-center gap-1">
             <p className="text-muted-foreground text-xs">
-              {formatEntryDate(entry.createdAt)}
+              {formatRelativeDate(entry.createdAt)} · {formatEntryDate(entry.createdAt)}
             </p>
             <Button
               variant="ghost"

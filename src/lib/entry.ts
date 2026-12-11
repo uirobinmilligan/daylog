@@ -14,3 +14,12 @@ export function formatEntryDate(ts: number): string {
     weekday: "short",
   })
 }
+
+export function formatRelativeDate(ts: number): string {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const ago = Math.floor((today.getTime() - ts) / 86_400_000)
+  if (ago <= 0) return "today"
+  if (ago === 1) return "yesterday"
+  return `${ago} days ago`
+}
