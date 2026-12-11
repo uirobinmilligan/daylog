@@ -1,6 +1,7 @@
 import { formatEntryDate, type Entry } from "@/lib/entry"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { toEntryMarkdown } from "@/lib/export"
 
 type EntryCardProps = {
   entry: Entry
@@ -29,6 +30,14 @@ export function EntryCard({ entry, onEdit, onTogglePin, onTagClick, onDelete }: 
               onClick={onTogglePin}
             >
               {entry.pinned ? "Unpin" : "Pin"}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground h-7 px-2 text-xs"
+              onClick={() => navigator.clipboard.writeText(toEntryMarkdown(entry))}
+            >
+              Copy
             </Button>
             <Button
               variant="ghost"
