@@ -18,6 +18,7 @@ export default function App() {
   const [query, setQuery] = useState("")
   const [tagFilter, setTagFilter] = useState<string | null>(null)
   const searchRef = useRef<HTMLInputElement>(null)
+  const importRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
@@ -88,11 +89,49 @@ export default function App() {
     setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, pinned: !e.pinned } : e)))
   }
 
+  function importEntries(file: File) {
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result))
+        if (!Array.isArray(parsed)) return
+        const valid = parsed.filter(
+          (e): e is Entry =>
+            typeof e?.id === "string" &&
+            typeof e?.title === "string" &&
+            typeof e?.body === "string" &&
+            typeof e?.createdAt === "number",
+        )
+        setEntries((prev) => {
+          const ids = new Set(prev.map((e) => e.id))
+          return [...valid.filter((e) => !ids.has(e.id)), ...prev]
+        })
+      } catch {
+        // ignore malformed files
+      }
+    }
+    reader.readAsText(file)
+  }
+
   return (
     <main className="mx-auto min-h-screen max-w-xl px-4 py-10">
       <div className="mb-1 flex items-center justify-between">
         <h1 className="text-2xl font-semibold tracking-tight">daylog</h1>
         <div className="flex items-center gap-2">
+          <input
+            ref={importRef}
+            type="file"
+            accept="application/json"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              if (file) importEntries(file)
+              e.target.value = ""
+            }}
+          />
+          <Button variant="outline" size="sm" onClick={() => importRef.current?.click()}>
+            Import
+          </Button>
           {entries.length > 0 && (
             <>
               <Button
