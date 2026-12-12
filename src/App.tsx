@@ -17,6 +17,7 @@ export default function App() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [query, setQuery] = useState("")
   const [tagFilter, setTagFilter] = useState<string | null>(null)
+  const [order, setOrder] = useState<"newest" | "oldest">("newest")
   const searchRef = useRef<HTMLInputElement>(null)
   const importRef = useRef<HTMLInputElement>(null)
 
@@ -42,9 +43,11 @@ export default function App() {
     if (!needle) return true
     return `${e.title} ${e.body}`.toLowerCase().includes(needle)
   })
-  const ordered = [...visible].sort(
-    (a, b) => Number(b.pinned ?? false) - Number(a.pinned ?? false),
-  )
+  const ordered = [...visible].sort((a, b) => {
+    const pin = Number(b.pinned ?? false) - Number(a.pinned ?? false)
+    if (pin !== 0) return pin
+    return order === "oldest" ? a.createdAt - b.createdAt : b.createdAt - a.createdAt
+  })
 
   function saveEntry() {
     if (!title.trim() && !body.trim()) return
@@ -183,6 +186,17 @@ export default function App() {
         >
           #{tagFilter} ×
         </button>
+      )}
+
+      {visible.length > 1 && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-muted-foreground mb-6 h-7 px-2 text-xs"
+          onClick={() => setOrder((o) => (o === "newest" ? "oldest" : "newest"))}
+        >
+          {order === "newest" ? "Oldest first" : "Newest first"}
+        </Button>
       )}
 
       <EntryForm
