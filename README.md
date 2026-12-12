@@ -27,6 +27,9 @@ pnpm dev
 - [ ] Calendar heatmap of activity
 - [ ] Markdown support in entry bodies
 - [x] Export entries as JSON / Markdown
+- [x] Pin entries to the top
+- [x] Tag entries and filter by tag
+- [x] Import entries from a JSON export
 
 ## License
 
